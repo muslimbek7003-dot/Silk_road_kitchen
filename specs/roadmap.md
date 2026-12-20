@@ -14,10 +14,10 @@ Phases are small slices of the app that can be built and checked on their own. K
 - [x] Add dish details with photo, preparation time, quantity control, and an “Add to pre-order” action
 
 ## Phase 3 — Book a table
-- [ ] Let the guest choose date, time, and guest count
-- [ ] Find a table with enough seats that is free for the selected time
-- [ ] Show availability clearly; when no table is free, suggest another time and allow the guest to check again
-- [ ] Continue to pre-order after an available table is found
+- [x] Let the guest choose date, time, and guest count
+- [x] Find a table with enough seats that is free for the selected time
+- [x] Show availability clearly; when no table is free, suggest another time and allow the guest to check again
+- [x] Continue to pre-order after an available table is found
 
 ## Phase 4 — Pre-order
 - [ ] Show the booking date, time, and guest count with selected dishes, quantities, and total in UZS
