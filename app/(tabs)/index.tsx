@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const palette = {
@@ -12,7 +12,6 @@ const palette = {
   muted: '#58635B',
   border: '#D9D8CC',
   art: '#EAE8DD',
-  artLine: '#C7C4B4',
 };
 
 export default function HomeScreen() {
@@ -39,13 +38,17 @@ export default function HomeScreen() {
           </View>
 
           <View
-            style={styles.photoPlaceholder}
+            style={styles.photoFrame}
             accessible
-            accessibilityLabel="Decorative placeholder for a restaurant photo"
+            accessibilityLabel="Restaurant dining room photo"
           >
-            <View style={styles.photoInset} />
-            <View style={styles.diagonalOne} />
-            <View style={styles.diagonalTwo} />
+            <Image
+              source={require('../../assets/images/dining-room.jpg')}
+              style={styles.photoImage}
+              resizeMode="cover"
+              accessible={false}
+            />
+            <View style={styles.photoOverlay} />
             <View style={styles.photoCaption}>
               <Text style={styles.photoCaptionText}>OUR DINING ROOM</Text>
             </View>
@@ -160,7 +163,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     maxWidth: 340,
   },
-  photoPlaceholder: {
+  photoFrame: {
     height: 205,
     marginTop: 21,
     borderRadius: 22,
@@ -171,26 +174,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  photoInset: {
+  photoImage: {
     ...StyleSheet.absoluteFill,
-    margin: 12,
-    borderWidth: 1,
-    borderColor: '#D1CEBF',
-    borderRadius: 13,
+    width: '100%',
+    height: '100%',
   },
-  diagonalOne: {
-    position: 'absolute',
-    width: '130%',
-    height: 1,
-    backgroundColor: palette.artLine,
-    transform: [{ rotate: '28deg' }],
-  },
-  diagonalTwo: {
-    position: 'absolute',
-    width: '130%',
-    height: 1,
-    backgroundColor: palette.artLine,
-    transform: [{ rotate: '-28deg' }],
+  photoOverlay: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(16, 59, 43, 0.18)',
   },
   photoCaption: {
     paddingHorizontal: 14,
