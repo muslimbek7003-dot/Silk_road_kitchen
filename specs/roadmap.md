@@ -9,9 +9,9 @@ Phases are small slices of the app that can be built and checked on their own. K
 - [x] Use the agreed deep green, gold, warm white, high-contrast style; body text is at least 18 pt and buttons at least 56 px high
 
 ## Phase 2 — Menu
-- [ ] Add typed mock menu items with photos, category, UZS price, and preparation time
-- [ ] Group menu items by category and show photo, name, and price
-- [ ] Add dish details with photo, preparation time, quantity control, and an “Add to pre-order” action
+- [x] Add typed mock menu items with photos, category, UZS price, and preparation time
+- [x] Group menu items by category and show photo, name, and price
+- [x] Add dish details with photo, preparation time, quantity control, and an “Add to pre-order” action
 
 ## Phase 3 — Book a table
 - [ ] Let the guest choose date, time, and guest count
