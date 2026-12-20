@@ -65,7 +65,7 @@ export default function HomeScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Book a table"
-              onPress={() => router.navigate('/bookings')}
+              onPress={() => router.push('/bookings/book')}
               style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}
             >
               <Text style={styles.primaryButtonText}>Book a table</Text>
@@ -306,3 +306,4 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
 });
+
