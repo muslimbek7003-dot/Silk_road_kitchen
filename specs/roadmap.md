@@ -26,9 +26,10 @@ Phases are small slices of the app that can be built and checked on their own. K
 - [x] Confirm the booking, create a confirmation number, and show the booking summary with each dish and quantity
 
 ## Phase 5 — My Bookings
-- [ ] Persist bookings and pre-orders on the device with AsyncStorage
-- [ ] Show upcoming and past bookings with status, guest count, table, and pre-order details
-- [ ] Let the guest cancel an upcoming booking and reflect its cancelled status
+- [x] Persist bookings and pre-orders on the device with AsyncStorage
+- [x] Show upcoming and past bookings with status, guest count, table, and pre-order details
+- [x] Let the guest cancel an upcoming booking and reflect its cancelled status
+- [x] Load saved records from AsyncStorage when the app starts
 - [ ] Confirm saved bookings remain visible after closing and reopening the app
 
 Later (not planned yet): online payment, reviews, loyalty points, a real backend, and a separate kitchen screen.
