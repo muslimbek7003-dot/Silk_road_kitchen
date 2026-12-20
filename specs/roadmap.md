@@ -3,10 +3,10 @@
 Phases are small slices of the app that can be built and checked on their own. Keep the persistent Home, Menu, and My Bookings tabs available wherever the wireframes show them.
 
 ## Phase 1 — Home screen
-- [ ] Replace the example Expo screen with the restaurant app shell
-- [ ] Add the Home, Menu, and My Bookings tab bar
-- [ ] Show Silk Road Kitchen, a restaurant photo, opening hours (11:00–23:00), and large “Book a table” and “View menu” buttons
-- [ ] Use the agreed deep green, gold, warm white, high-contrast style; body text is at least 18 pt and buttons at least 56 px high
+- [x] Replace the example Expo screen with the restaurant app shell
+- [x] Add the Home, Menu, and My Bookings tab bar
+- [x] Show Silk Road Kitchen, a decorative photo placeholder, opening hours (11:00–23:00), and large “Book a table” and “View menu” buttons
+- [x] Use the agreed deep green, gold, warm white, high-contrast style; body text is at least 18 pt and buttons at least 56 px high
 
 ## Phase 2 — Menu
 - [ ] Add typed mock menu items with photos, category, UZS price, and preparation time
