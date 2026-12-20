@@ -10,6 +10,10 @@ import { usePreOrderDraft } from '../../../contexts/PreOrderDraftContext';
 import { useBookingDraft } from '../../../contexts/BookingDraftContext';
 import { isPreOrderOpen } from '../../../data/bookingTime';
 
+export function generateStaticParams() {
+  return menuItems.map((item) => ({ id: item.id }));
+}
+
 export default function DishDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const menuItem = menuItems.find((item) => item.id === id);
