@@ -16,7 +16,7 @@ function dateFromKey(dateKey: string) {
 }
 
 export default function PreOrderScreen() {
-  const { selection, setConfirmedBooking } = useBookingDraft();
+  const { selection, addBooking } = useBookingDraft();
   const { items, setQuantity, removeItem } = usePreOrderDraft();
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
@@ -50,7 +50,7 @@ export default function PreOrderScreen() {
     if (canEditPreOrder()) removeItem(menuItemId);
   }
 
-  function confirmBooking() {
+  async function confirmBooking() {
     if (!selection) return;
     if (!customerName.trim()) {
       setFormMessage('Please enter the guest name.');
@@ -62,13 +62,14 @@ export default function PreOrderScreen() {
     }
 
     const confirmationNumber = `SRK-${String(Date.now()).slice(-6)}`;
-    setConfirmedBooking({
+    await addBooking({
       ...selection,
       confirmationNumber,
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
       preOrder: items.map((item) => ({ ...item })),
       totalUZS,
+      status: 'confirmed',
     });
     router.replace('/bookings/confirmed');
   }
