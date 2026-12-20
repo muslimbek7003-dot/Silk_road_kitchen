@@ -20,10 +20,10 @@ Phases are small slices of the app that can be built and checked on their own. K
 - [x] Continue to pre-order after an available table is found
 
 ## Phase 4 — Pre-order
-- [ ] Show the booking date, time, and guest count with selected dishes, quantities, and total in UZS
-- [ ] Let the guest add dishes from the menu and adjust quantities
-- [ ] Enforce Malika's cutoff: a pre-order can be added or changed only until two hours before the booking
-- [ ] Confirm the booking, create a confirmation number, and show the booking summary with each dish and quantity
+- [x] Show the booking date, time, and guest count with selected dishes, quantities, and total in UZS
+- [x] Let the guest add dishes from the menu and adjust quantities
+- [x] Enforce Malika's cutoff: a pre-order can be added or changed only until two hours before the booking
+- [x] Confirm the booking, create a confirmation number, and show the booking summary with each dish and quantity
 
 ## Phase 5 — My Bookings
 - [ ] Persist bookings and pre-orders on the device with AsyncStorage
