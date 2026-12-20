@@ -18,6 +18,7 @@ export const menuItems: MenuItem[] = [
     category: 'Mains',
     priceUZS: 65_000,
     prepMinutes: 60,
+    photo: require('../assets/images/dishes/plov.jpg'),
   },
   {
     id: 'lagman',
@@ -25,6 +26,7 @@ export const menuItems: MenuItem[] = [
     category: 'Mains',
     priceUZS: 48_000,
     prepMinutes: 30,
+    photo: require('../assets/images/dishes/lagman.jpg'),
   },
   {
     id: 'shashlik',
@@ -32,6 +34,7 @@ export const menuItems: MenuItem[] = [
     category: 'Mains',
     priceUZS: 55_000,
     prepMinutes: 35,
+    photo: require('../assets/images/dishes/shashlik.jpg'),
   },
   {
     id: 'achichuk-salad',
@@ -39,6 +42,7 @@ export const menuItems: MenuItem[] = [
     category: 'Salads',
     priceUZS: 18_000,
     prepMinutes: 10,
+    photo: require('../assets/images/dishes/achichuk-salad.jpg'),
   },
   {
     id: 'vinaigrette',
@@ -46,6 +50,7 @@ export const menuItems: MenuItem[] = [
     category: 'Salads',
     priceUZS: 16_000,
     prepMinutes: 10,
+    photo: require('../assets/images/dishes/vinaigrette.jpg'),
   },
 ];
 
