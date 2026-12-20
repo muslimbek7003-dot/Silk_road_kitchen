@@ -1,0 +1,34 @@
+# Roadmap
+
+Phases are small slices of the app that can be built and checked on their own. Keep the persistent Home, Menu, and My Bookings tabs available wherever the wireframes show them.
+
+## Phase 1 — Home screen
+- [ ] Replace the example Expo screen with the restaurant app shell
+- [ ] Add the Home, Menu, and My Bookings tab bar
+- [ ] Show Silk Road Kitchen, a restaurant photo, opening hours (11:00–23:00), and large “Book a table” and “View menu” buttons
+- [ ] Use the agreed deep green, gold, warm white, high-contrast style; body text is at least 18 pt and buttons at least 56 px high
+
+## Phase 2 — Menu
+- [ ] Add typed mock menu items with photos, category, UZS price, and preparation time
+- [ ] Group menu items by category and show photo, name, and price
+- [ ] Add dish details with photo, preparation time, quantity control, and an “Add to pre-order” action
+
+## Phase 3 — Book a table
+- [ ] Let the guest choose date, time, and guest count
+- [ ] Find a table with enough seats that is free for the selected time
+- [ ] Show availability clearly; when no table is free, suggest another time and allow the guest to check again
+- [ ] Continue to pre-order after an available table is found
+
+## Phase 4 — Pre-order
+- [ ] Show the booking date, time, and guest count with selected dishes, quantities, and total in UZS
+- [ ] Let the guest add dishes from the menu and adjust quantities
+- [ ] Enforce Malika's cutoff: a pre-order can be added or changed only until two hours before the booking
+- [ ] Confirm the booking, create a confirmation number, and show the booking summary with each dish and quantity
+
+## Phase 5 — My Bookings
+- [ ] Persist bookings and pre-orders on the device with AsyncStorage
+- [ ] Show upcoming and past bookings with status, guest count, table, and pre-order details
+- [ ] Let the guest cancel an upcoming booking and reflect its cancelled status
+- [ ] Confirm saved bookings remain visible after closing and reopening the app
+
+Later (not planned yet): online payment, reviews, loyalty points, a real backend, and a separate kitchen screen.
