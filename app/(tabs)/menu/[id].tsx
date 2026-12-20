@@ -1,19 +1,29 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { DishArtwork } from '../../../components/DishArtwork';
 import { colors } from '../../../constants/theme';
 import { menuItems, formatPriceUZS } from '../../../data/menuItems';
 import { usePreOrderDraft } from '../../../contexts/PreOrderDraftContext';
+import { useBookingDraft } from '../../../contexts/BookingDraftContext';
+import { isPreOrderOpen } from '../../../data/bookingTime';
 
 export default function DishDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const menuItem = menuItems.find((item) => item.id === id);
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState('');
+  const [now, setNow] = useState(() => new Date());
   const { addItem } = usePreOrderDraft();
+  const { selection } = useBookingDraft();
+  const preOrderOpen = !selection || isPreOrderOpen(selection.date, selection.time, now);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
 
   if (!menuItem) {
     return (
@@ -28,6 +38,10 @@ export default function DishDetailsScreen() {
 
   function handleAddToPreOrder() {
     if (!menuItem) return;
+    if (selection && !isPreOrderOpen(selection.date, selection.time)) {
+      setMessage('Pre-orders close 2 hours before the booking.');
+      return;
+    }
     addItem(menuItem, quantity);
     setMessage(`${quantity} × ${menuItem.name} added to your pre-order.`);
   }
@@ -60,10 +74,10 @@ export default function DishDetailsScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Decrease quantity"
-              accessibilityState={{ disabled: quantity === 1 }}
-              disabled={quantity === 1}
+              accessibilityState={{ disabled: quantity === 1 || !preOrderOpen }}
+              disabled={quantity === 1 || !preOrderOpen}
               onPress={() => setQuantity((current) => Math.max(1, current - 1))}
-              style={[styles.stepButton, quantity === 1 && styles.stepButtonDisabled]}
+              style={[styles.stepButton, (quantity === 1 || !preOrderOpen) && styles.stepButtonDisabled]}
             >
               <Text style={styles.stepButtonText}>−</Text>
             </Pressable>
@@ -71,8 +85,10 @@ export default function DishDetailsScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Increase quantity"
+              accessibilityState={{ disabled: !preOrderOpen }}
+              disabled={!preOrderOpen}
               onPress={() => setQuantity((current) => current + 1)}
-              style={styles.stepButton}
+              style={[styles.stepButton, !preOrderOpen && styles.stepButtonDisabled]}
             >
               <Text style={styles.stepButtonText}>+</Text>
             </Pressable>
@@ -81,11 +97,25 @@ export default function DishDetailsScreen() {
 
         <Pressable
           accessibilityRole="button"
+          accessibilityState={{ disabled: !preOrderOpen }}
+          disabled={!preOrderOpen}
           onPress={handleAddToPreOrder}
-          style={({ pressed }) => [styles.addButton, pressed && styles.buttonPressed]}
+          style={({ pressed }) => [styles.addButton, !preOrderOpen && styles.addButtonDisabled, pressed && styles.buttonPressed]}
         >
-          <Text style={styles.addButtonText}>Add to pre-order</Text>
+          <Text style={[styles.addButtonText, !preOrderOpen && styles.addButtonTextDisabled]}>
+            {preOrderOpen ? 'Add to pre-order' : 'Pre-order closed'}
+          </Text>
         </Pressable>
+        {selection && message ? (
+          <Pressable accessibilityRole="button" onPress={() => router.replace('/bookings/pre-order')} style={styles.returnButton}>
+            <Text style={styles.returnButtonText}>Return to pre-order</Text>
+          </Pressable>
+        ) : null}
+        {!preOrderOpen ? (
+          <Text accessibilityLiveRegion="polite" style={styles.cutoffMessage}>
+            Pre-orders close 2 hours before the booking. You can still confirm your table without dishes.
+          </Text>
+        ) : null}
         {message ? <Text accessibilityLiveRegion="polite" style={styles.successMessage}>{message}</Text> : null}
       </ScrollView>
     </SafeAreaView>
@@ -220,6 +250,11 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
   },
+  addButtonDisabled: { backgroundColor: '#D8D8D0' },
+  addButtonTextDisabled: { color: '#5E645F' },
+  returnButton: { minHeight: 56, alignItems: 'center', justifyContent: 'center', marginTop: 10, borderRadius: 14, borderWidth: 1.5, borderColor: colors.green },
+  returnButtonText: { color: colors.green, fontSize: 18, fontWeight: '700' },
+  cutoffMessage: { color: '#8B321E', fontSize: 18, lineHeight: 25, textAlign: 'center', marginTop: 12 },
   buttonPressed: {
     opacity: 0.82,
   },

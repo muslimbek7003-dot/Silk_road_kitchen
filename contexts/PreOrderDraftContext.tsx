@@ -10,6 +10,8 @@ export type DraftOrderItem = {
 type PreOrderDraftContextValue = {
   items: DraftOrderItem[];
   addItem: (menuItem: MenuItem, quantity: number) => void;
+  setQuantity: (menuItemId: string, quantity: number) => void;
+  removeItem: (menuItemId: string) => void;
 };
 
 const PreOrderDraftContext = createContext<PreOrderDraftContextValue | undefined>(undefined);
@@ -20,7 +22,6 @@ export function PreOrderDraftProvider({ children }: { children: ReactNode }) {
   function addItem(menuItem: MenuItem, quantity: number) {
     setItems((currentItems) => {
       const matchingItem = currentItems.find((item) => item.menuItem.id === menuItem.id);
-
       if (matchingItem) {
         return currentItems.map((item) =>
           item.menuItem.id === menuItem.id
@@ -28,13 +29,24 @@ export function PreOrderDraftProvider({ children }: { children: ReactNode }) {
             : item,
         );
       }
-
       return [...currentItems, { menuItem, quantity }];
     });
   }
 
+  function setQuantity(menuItemId: string, quantity: number) {
+    setItems((currentItems) => currentItems.map((item) =>
+      item.menuItem.id === menuItemId
+        ? { ...item, quantity: Math.max(1, quantity) }
+        : item,
+    ));
+  }
+
+  function removeItem(menuItemId: string) {
+    setItems((currentItems) => currentItems.filter((item) => item.menuItem.id !== menuItemId));
+  }
+
   return (
-    <PreOrderDraftContext.Provider value={{ items, addItem }}>
+    <PreOrderDraftContext.Provider value={{ items, addItem, setQuantity, removeItem }}>
       {children}
     </PreOrderDraftContext.Provider>
   );
@@ -45,6 +57,5 @@ export function usePreOrderDraft() {
   if (!context) {
     throw new Error('usePreOrderDraft must be used inside PreOrderDraftProvider.');
   }
-
   return context;
 }

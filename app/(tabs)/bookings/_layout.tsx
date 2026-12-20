@@ -6,6 +6,7 @@ export default function BookingsStackLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="book" />
       <Stack.Screen name="pre-order" />
+      <Stack.Screen name="confirmed" />
     </Stack>
   );
 }
